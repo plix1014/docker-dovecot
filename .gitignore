@@ -1,1 +1,3 @@
 rspam_train_issue.txt
+.env
+data/
