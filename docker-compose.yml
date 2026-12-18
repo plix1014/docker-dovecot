@@ -29,6 +29,7 @@ services:
       - dec
     depends_on:
       - caddy
+      - unbound
 
     restart: always
 
@@ -40,6 +41,15 @@ services:
       - dec
     volumes:
       - ${DATA_REDIS}:/data
+
+  # recursive resolver for rspamd: Spamhaus blocks queries via public resolvers
+  unbound:
+    image: klutchell/unbound:1.26.3
+    container_name: unbound
+    restart: always
+    networks:
+      dec:
+        ipv4_address: 172.30.53.53
 
   # https://github.com/lucaslorentz/caddy-docker-proxy#custom-images
   caddy:
@@ -86,4 +96,7 @@ services:
 networks:
   dec:
     name: dec
+    ipam:
+      config:
+        - subnet: 172.30.53.0/24
 #

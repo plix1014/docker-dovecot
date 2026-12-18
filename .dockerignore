@@ -1,0 +1,6 @@
+.git
+.env
+data/
+config/
+*.md
+rspam_train_issue.txt

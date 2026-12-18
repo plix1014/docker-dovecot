@@ -4,7 +4,7 @@ if environment :matches "imap.mailbox" "*" {
   set "mailbox" "${1}";
 }
 
-if string "${mailbox}" [ "Trash" ] {
+if string "${mailbox}" [ "Trash", "INBOX/Trash" ] {
   stop;
 }
 
