@@ -44,7 +44,7 @@ services:
 
   # recursive resolver for rspamd: Spamhaus blocks queries via public resolvers
   unbound:
-    image: klutchell/unbound:latest
+    image: klutchell/unbound:1.26.3
     container_name: unbound
     restart: always
     networks:
