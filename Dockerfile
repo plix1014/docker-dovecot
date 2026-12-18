@@ -4,14 +4,16 @@ FROM debian:12-slim
 
 ARG UIDGID=1000
 ARG DEBIAN_FRONTEND=noninteractive
+ARG CONT_VER=0.5
+ARG TZ=Europe/Vienna
 
-ENV CONT_VER=${CONT_VER:-0.5}
+ENV CONT_VER=${CONT_VER}
 ENV container=docker
 ENV LC_ALL=C
-ENV TZ=${TZ:-Europe/Vienna}
+ENV TZ=${TZ}
 
 LABEL org.opencontainers.image.description="Collects all your emails to your own server"
-LABEL org.opencontainers.image.version="$TAG"
+LABEL org.opencontainers.image.version="${CONT_VER}"
 LABEL org.opencontainers.image.url="https://github.com/plix1014/docker-email-collector"
 LABEL org.opencontainers.image.documentation="original URL https://github.com/optb/"
 LABEL org.opencontainers.image.authors="plix1014@gmail.com"
